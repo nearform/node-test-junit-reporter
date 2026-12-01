@@ -7,7 +7,7 @@ import assert from 'node:assert'
 const removeVariables = input =>
   input
     .replace(/time="[0-9.]+"/g, 'time="0"')
-    .replace(/^\s*async Promise\.\w+ \(index \d+\)\n/gm, '')
+    .replace(/^[^\S\n]*async Promise\.\w+ \(index \d+\)\n/gm, '')
 
 // Run sample tests and generate the report, ignoring errors
 let report
